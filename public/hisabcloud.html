@@ -583,9 +583,20 @@
 
     @media (max-width: 860px) {
       .nav-links { display: none; }
+      .nav-inner { padding: 10px 16px; gap: 10px; }
+      .nav-actions .btn { padding: 7px 12px; font-size: 13px; }
+      .hero { padding: 40px 16px 28px; }
       .mockup-body { grid-template-columns: 1fr; }
       .mock-side { display: none; }
       .mock-quick-grid, .mock-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 48px 16px; }
+    }
+    @media (max-width: 520px) {
+      .email-box { flex-direction: column; padding: 8px; gap: 8px; }
+      .email-box input { width: 100%; padding: 6px 8px; }
+      .email-box .btn { width: 100%; }
+      .mock-quick-grid, .mock-kpi-grid { grid-template-columns: 1fr; }
+      .help-fab { right: 12px; bottom: 12px; }
     }
   </style>
 </head>
