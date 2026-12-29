@@ -1361,9 +1361,27 @@ window.submitImportBank = async () => {
 
 /* ==================== INIT & EVENTS ==================== */
 document.addEventListener('DOMContentLoaded', async () => {
+  const sidebarEl = document.getElementById('sidebar');
+  const backdropEl = document.getElementById('sidebar-backdrop');
+  function closeMobileSidebar() {
+    if (sidebarEl) sidebarEl.classList.remove('open');
+    if (backdropEl) backdropEl.classList.add('hidden');
+  }
+  const mobileMenuBtn = document.getElementById('btn-mobile-menu');
+  if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', () => {
+      sidebarEl.classList.toggle('open');
+      backdropEl.classList.toggle('hidden', !sidebarEl.classList.contains('open'));
+    });
+  }
+  if (backdropEl) backdropEl.addEventListener('click', closeMobileSidebar);
+
   document.getElementById('nav-menu').addEventListener('click', (e) => {
     const btn = e.target.closest('.nav-item');
-    if (btn) switchView(btn.dataset.view);
+    if (btn) {
+      closeMobileSidebar();
+      switchView(btn.dataset.view);
+    }
   });
 
   document.getElementById('btn-lang-en').addEventListener('click', () => {
