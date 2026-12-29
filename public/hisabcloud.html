@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HisabCloud — Cloud Accounting, Inventory &amp; IRD E-Billing for Nepal | End Codes Pvt. Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a1d37;
+      --royal: #004aad;
+      --royal-hover: #003a8c;
+      --azure: #0088ff;
+      --azure-soft: #eaf3ff;
+      --bg: #ffffff;
+      --surface-subtle: #f6f9fe;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --success: #059669;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--royal); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--royal);
+      color: #ffffff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: var(--royal);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 74, 173, 0.25);
+    }
+    .btn-primary:hover { background: var(--royal-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--royal);
+      border-color: var(--royal);
+    }
+    .btn-outline:hover { background: var(--azure-soft); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 64px 24px 36px;
+      text-align: center;
+      background-image:
+        linear-gradient(to right, rgba(0, 74, 173, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 74, 173, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      margin: 0 auto 26px;
+      max-width: 680px;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+    }
+    .hero h1 .accent { color: var(--royal); }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .email-box {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 5px 5px 16px;
+      box-shadow: 0 8px 24px rgba(10, 29, 55, 0.08);
+      width: 100%;
+      max-width: 440px;
+    }
+    .email-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 14px;
+      color: var(--navy);
+      background: transparent;
+    }
+    .hero-note {
+      font-size: 12.5px;
+      color: var(--royal);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 38px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .trust-item svg { color: var(--royal); }
+
+    /* App Mockup Window (like Tigg's browser showcase) */
+    .mockup-window {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 24px 60px rgba(10, 29, 55, 0.16);
+      overflow: hidden;
+      text-align: left;
+    }
+    .mockup-chrome {
+      background: var(--navy);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+    .mockup-url {
+      margin-left: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      padding: 3px 14px;
+      border-radius: 6px;
+    }
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      min-height: 360px;
+    }
+    .mock-side {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 16px 12px;
+      font-size: 12.5px;
+    }
+    .mock-side-logo {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .mock-side-logo img { height: 28px; }
+    .mock-nav-item {
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+    }
+    .mock-nav-item.active {
+      background: rgba(0, 136, 255, 0.2);
+      color: #ffffff;
+      font-weight: 600;
+      border-left: 3px solid var(--azure);
+    }
+    .mock-main {
+      background: #f4f7fb;
+      padding: 20px;
+    }
+    .mock-quick-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .mock-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .mock-tile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .mock-tile span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .mock-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .mock-kpi {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--royal);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .mock-kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .mock-kpi-val { font-size: 17px; font-weight: 700; color: var(--navy); margin-top: 4px; }
+    .mock-kpi-up { font-size: 11px; color: var(--success); font-weight: 600; }
+
+    /* Sections */
+    .section {
+      padding: 72px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-alt {
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+    .section-tag {
+      display: inline-block;
+      background: var(--azure-soft);
+      color: var(--royal);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feat-card:hover {
+      box-shadow: 0 12px 30px rgba(10, 29, 55, 0.08);
+      transform: translateY(-2px);
+    }
+    .feat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--azure-soft);
+      color: var(--royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feat-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .feat-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 48px 24px 28px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-brand { max-width: 340px; }
+    .footer-logo-box {
+      display: inline-block;
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .footer-logo-box img { height: 32px; display: block; }
+    .footer-cols { display: flex; gap: 48px; flex-wrap: wrap; }
+    .footer-col h4 { margin: 0 0 10px; color: #ffffff; font-size: 13.5px; }
+    .footer-col a {
+      display: block;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+    .footer-col a:hover { color: #ffffff; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Floating Cloud Mascot Chatbot */
+    .help-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .help-bubble {
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fde68a;
+      padding: 8px 14px;
+      border-radius: 12px 12px 2px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(10, 29, 55, 0.14);
+      cursor: pointer;
+    }
+    .cloud-mascot-btn {
+      width: 72px;
+      height: 58px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 8px 18px rgba(0, 74, 173, 0.28));
+      transition: transform 0.2s ease;
+    }
+    .cloud-mascot-btn:hover { transform: translateY(-3px) scale(1.04); }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    .cloud-eye { transform-origin: center; animation: blink 4s infinite; }
+
+    .chat-panel {
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      height: 500px;
+      max-height: calc(100vh - 110px);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(10, 29, 55, 0.24);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-panel.hidden { display: none; }
+    .chat-head {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chat-head-left { display: flex; align-items: center; gap: 10px; }
+    .chat-head-title { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .chat-head-sub { font-size: 11px; color: #bfdbfe; }
+    .chat-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .chat-banner {
+      background: var(--azure-soft);
+      border-bottom: 1px solid #cde2ff;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8fafd;
+    }
+    .msg {
+      max-width: 86%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 3px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--royal);
+      color: #ffffff;
+      border-bottom-right-radius: 3px;
+    }
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+    .chat-chip {
+      border: 1px solid #cde2ff;
+      background: var(--azure-soft);
+      color: var(--royal);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chat-chip:hover { background: var(--royal); color: #ffffff; }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input-row input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--azure); }
+    .chat-send {
+      background: var(--royal);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .mockup-body { grid-template-columns: 1fr; }
+      .mock-side { display: none; }
+      .mock-quick-grid, .mock-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Navigation (No Pricing) -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="/hisabcloud.com" class="nav-logo">
+        <img src="/hisabcloud-logo.png" alt="HisabCloud" />
+      </a>
+      <nav class="nav-links">
+        <a href="#products" data-i18n="nav_products">Products</a>
+        <a href="#why" data-i18n="nav_why">Why HisabCloud</a>
+        <a href="#solutions" data-i18n="nav_solutions">Solutions</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button id="site-en" class="lang-btn active">EN</button>
+          <button id="site-ne" class="lang-btn">नेपाली</button>
+        </div>
+        <a href="#contact" class="btn btn-primary" data-i18n="btn_request">Request Access</a>
+        <a href="/" class="btn btn-outline" data-i18n="btn_login">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 id="hero-title">Is Your <span class="accent">Accounting</span> Still Stuck in the Past?</h1>
+
+      <div class="hero-cta-row">
+        <form class="email-box" onsubmit="event.preventDefault(); document.getElementById('req-msg').textContent='Thank you! End Codes Pvt. Ltd. will provision your isolated HisabCloud system shortly.';">
+          <input type="email" required placeholder="Enter your business email" />
+          <button type="submit" class="btn btn-primary" data-i18n="btn_start">Get Started</button>
+        </form>
+        <a href="/" class="btn btn-outline" data-i18n="btn_login_ws">Login to Workspace</a>
+      </div>
+      <div id="req-msg" class="hero-note">Isolated database per company &middot; Built for Nepal by End Codes Pvt. Ltd.</div>
+
+      <div class="trust-row">
+        <span class="trust-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>
+          <span data-i18n="trust_1">Designed for Nepali Businesses</span>
+        </span>
+        <span class="trust-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>
+          <span data-i18n="trust_2">Built by End Codes Pvt. Ltd.</span>
+        </span>
+        <span class="trust-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>
+          <span data-i18n="trust_3">IRD CBMS Ready &amp; Compliant</span>
+        </span>
+      </div>
+
+      <!-- Product Preview Mockup -->
+      <div class="mockup-window">
+        <div class="mockup-chrome">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="mockup-url">app.hisabcloud.com &mdash; Isolated Cloud Workspace</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mock-side">
+            <div class="mock-side-logo"><img src="/hisabcloud-logo.png" alt="HisabCloud" /></div>
+            <div class="mock-nav-item active">Dashboard</div>
+            <div class="mock-nav-item">Sales &amp; Invoicing</div>
+            <div class="mock-nav-item">Purchases &amp; TDS</div>
+            <div class="mock-nav-item">Point of Sale</div>
+            <div class="mock-nav-item">Inventory (FIFO/AVG)</div>
+            <div class="mock-nav-item">Accounting</div>
+            <div class="mock-nav-item">Banking</div>
+            <div class="mock-nav-item">IRD E-Billing (CBMS)</div>
+            <div class="mock-nav-item">HisabAI Reader</div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-quick-title">Quick Links</div>
+            <div class="mock-quick-grid">
+              <div class="mock-tile">Customers <span>Sales &amp; PAN</span></div>
+              <div class="mock-tile">Products <span>FIFO &amp; Weighted Avg</span></div>
+              <div class="mock-tile">Chart of Accounts <span>Double-Entry</span></div>
+              <div class="mock-tile">Sales Invoice <span>13% VAT &amp; CBMS</span></div>
+              <div class="mock-tile">Purchase Bills <span>Auto TDS</span></div>
+              <div class="mock-tile">Journal Voucher <span>Balanced Posting</span></div>
+            </div>
+            <div class="mock-quick-title">Today &middot; Poush 2083 BS</div>
+            <div class="mock-kpi-grid">
+              <div class="mock-kpi"><div class="mock-kpi-lbl">Sales</div><div class="mock-kpi-val">Rs 2,87,020</div><div class="mock-kpi-up">&uarr; 21%</div></div>
+              <div class="mock-kpi"><div class="mock-kpi-lbl">Purchase</div><div class="mock-kpi-val">Rs 1,62,720</div><div class="mock-kpi-up">&uarr; 7%</div></div>
+              <div class="mock-kpi"><div class="mock-kpi-lbl">Cash &amp; Bank</div><div class="mock-kpi-val">Rs 21,00,000</div><div class="mock-kpi-up">Live Synced</div></div>
+              <div class="mock-kpi"><div class="mock-kpi-lbl">VAT Payable</div><div class="mock-kpi-val">Rs 16,120</div><div class="mock-kpi-up">CBMS Ready</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="section">
+    <div class="section-head">
+      <span class="section-tag">All-in-One Platform</span>
+      <h2 data-i18n="prod_heading">Everything Your Business Needs in One Cloud</h2>
+      <p data-i18n="prod_sub">Record each sale, purchase, or payment once—double-entry books, stock valuation, VAT/TDS reports, and IRD CBMS sync follow automatically.</p>
+    </div>
+    <div class="cards-3">
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h3>Double-Entry Accounting</h3>
+        <p>Automated Chart of Accounts, Journal Vouchers, Trial Balance, Profit &amp; Loss, and immutable audit logs with exact decimal precision.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>IRD E-Billing (CBMS) &amp; Tax</h3>
+        <p>Automatic IRD CBMS submission with retry queue, 13% VAT summaries, Annex 13, and Nepal TDS rules including the 10-day contract floor.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <h3>Inventory (FIFO &amp; Weighted Avg)</h3>
+        <p>Track goods and services across warehouses with live FIFO cost layers, weighted average valuation, and automatic COGS posting.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Point of Sale (Retail &amp; Cafe)</h3>
+        <p>Fast counter billing that updates your ledger, deducts stock, and queues IRD CBMS submissions in a single click.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+        <h3>Smart Bank Reconciliation</h3>
+        <p>Import bank statements with automatic date detection and smart matching that scores references while leaving ambiguous ties to you.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div>
+        <h3>HisabAI Bill Reader</h3>
+        <p>Read English and Nepali bills into ready-to-review drafts with PAN matching, confidence alerts, and duplicate detection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why HisabCloud / USPs -->
+  <section id="why" class="section-alt">
+    <div class="section">
+      <div class="section-head">
+        <span class="section-tag">Why HisabCloud</span>
+        <h2>Built Specifically for Nepali Businesses</h2>
+        <p>Simple enough for shop owners with zero accounting background, powerful enough for chartered accountants.</p>
+      </div>
+      <div class="cards-3">
+        <div class="feat-card">
+          <h3>Bilingual (English &amp; नेपाली)</h3>
+          <p>Switch seamlessly between English and Nepali, toggle BS and AD dates, and view figures in Devanagari numerals (१२३).</p>
+        </div>
+        <div class="feat-card">
+          <h3>Isolated Per-Company Database</h3>
+          <p>Every company provisioned on HisabCloud runs on its own dedicated database with role-based access and 30-minute auto-lock.</p>
+        </div>
+        <div class="feat-card">
+          <h3>Light &amp; Dark Mode Workspace</h3>
+          <p>Work comfortably day or night with a clean, fluent interface engineered by End Codes Pvt. Ltd.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section id="solutions" class="section">
+    <div class="section-head">
+      <span class="section-tag">Built for Everyone</span>
+      <h2>Solutions Across Every Industry</h2>
+      <p>From local retail shops and wholesalers to restaurants, service providers, and growing enterprises.</p>
+    </div>
+    <div class="cards-3">
+      <div class="feat-card"><h3>Retail &amp; Wholesale Traders</h3><p>Manage fast POS checkouts, customer credit limits, oldest-first payment allocations, and multi-warehouse stock.</p></div>
+      <div class="feat-card"><h3>Service Providers &amp; Agencies</h3><p>Track project billing, automatic TDS deductions (1.5% VAT / 15% PAN), and monthly VAT filing readiness.</p></div>
+      <div class="feat-card"><h3>Restaurants &amp; Cafes</h3><p>Quick-tap menu billing, daily cash reconciliation, and instant IRD-compliant digital receipts.</p></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-box"><img src="/hisabcloud-logo.png" alt="HisabCloud" /></div>
+        <p style="font-size:13px;margin:0;color:#94a3b8;">
+          Cloud Accounting, Inventory, Billing &amp; IRD CBMS Compliance for Nepali Businesses.<br />
+          Developed by <strong style="color:#fff;">End Codes Pvt. Ltd.</strong>
+        </p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#products">Accounting &amp; Ledger</a>
+          <a href="#products">Inventory (FIFO/AVG)</a>
+          <a href="#products">IRD E-Billing (CBMS)</a>
+          <a href="#products">Point of Sale</a>
+        </div>
+        <div class="footer-col">
+          <h4>Access</h4>
+          <a href="/">User Login</a>
+          <a href="/superadmin">Super Admin Console</a>
+          <a href="#why">Why HisabCloud</a>
+          <a href="#solutions">Industries</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 HisabCloud &mdash; Developed by End Codes Pvt. Ltd.</span>
+      <span>Kathmandu, Nepal</span>
+    </div>
+  </footer>
+
+  <!-- Cloud Mascot Chatbot Widget -->
+  <div class="help-fab">
+    <div id="chat-panel" class="chat-panel hidden">
+      <div class="chat-head">
+        <div class="chat-head-left">
+          <svg width="36" height="30" viewBox="0 0 80 64" fill="none">
+            <path d="M22 52h36a14 14 0 0 0 3.2-27.6A18 18 0 0 0 26.5 18 15 15 0 0 0 22 52z" fill="#ffffff" stroke="#0088ff" stroke-width="3.5"/>
+            <circle class="cloud-eye" cx="33" cy="34" r="3" fill="#0a1d37"/>
+            <circle class="cloud-eye" cx="47" cy="34" r="3" fill="#0a1d37"/>
+            <path d="M34 41c2.5 3.5 9.5 3.5 12 0" stroke="#004aad" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="chat-head-title">HisabCloud Assistant</div>
+            <div class="chat-head-sub">End Codes Pvt. Ltd. &bull; Online</div>
+          </div>
+        </div>
+        <button id="chat-close" class="chat-close" aria-label="Close chat">&times;</button>
+      </div>
+
+      <div class="chat-banner">
+        HisabCloud is our own product by <strong>End Codes Nepal</strong> (<a href="https://www.endcodesnepal.com" target="_blank" rel="noopener" style="color:var(--royal);">www.endcodesnepal.com</a>), and we are here to help!
+      </div>
+
+      <div id="chat-messages" class="chat-messages"></div>
+
+      <div class="chat-chips" id="chat-chips">
+        <button class="chat-chip" data-q="About End Codes Nepal">End Codes Nepal</button>
+        <button class="chat-chip" data-q="How do I login or get access?">Login &amp; Access</button>
+        <button class="chat-chip" data-q="Tell me about IRD CBMS, VAT and TDS">IRD CBMS &amp; Tax</button>
+        <button class="chat-chip" data-q="How does inventory and POS work?">Inventory &amp; POS</button>
+        <button class="chat-chip" data-q="Is my company database separate and secure?">Data Security</button>
+        <button class="chat-chip" data-q="How can I contact support?">Contact</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-row">
+        <input id="chat-input" type="text" placeholder="Ask about HisabCloud or End Codes..." autocomplete="off" />
+        <button type="submit" class="chat-send">Send</button>
+      </form>
+    </div>
+
+    <div id="help-bubble" class="help-bubble">Need Help? हामीलाई यहाँ सोध्नुहोस्!</div>
+    <button id="cloud-mascot-btn" class="cloud-mascot-btn" title="Chat with HisabCloud Assistant" aria-label="Open Help Chat">
+      <svg viewBox="0 0 88 70" width="72" height="58" fill="none">
+        <!-- Cloud body matching HisabCloud logo colors -->
+        <path d="M23 56h42a15.5 15.5 0 0 0 3.5-30.6A20 20 0 0 0 30 18.5 16.5 16.5 0 0 0 23 56z" fill="#ffffff" stroke="#0a1d37" stroke-width="4.2" stroke-linejoin="round"/>
+        <!-- Cheek highlights -->
+        <ellipse cx="29" cy="41" rx="3.5" ry="2" fill="#0088ff" opacity="0.3"/>
+        <ellipse cx="59" cy="41" rx="3.5" ry="2" fill="#0088ff" opacity="0.3"/>
+        <!-- Eyes -->
+        <circle class="cloud-eye" cx="36" cy="35" r="3.4" fill="#0a1d37"/>
+        <circle cx="37.2" cy="33.8" r="1" fill="#ffffff"/>
+        <circle class="cloud-eye" cx="52" cy="35" r="3.4" fill="#0a1d37"/>
+        <circle cx="53.2" cy="33.8" r="1" fill="#ffffff"/>
+        <!-- Friendly smiling mouth -->
+        <path d="M38 43c2.8 4 9.2 4 12 0" stroke="#004aad" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const SITE_I18N = {
+      en: {
+        nav_products: 'Products', nav_why: 'Why HisabCloud', nav_solutions: 'Solutions', nav_contact: 'Contact',
+        btn_request: 'Request Access', btn_login: 'Login', btn_start: 'Get Started', btn_login_ws: 'Login to Workspace',
+        hero: 'Is Your <span class="accent">Accounting</span> Still Stuck in the Past?',
+        trust_1: 'Designed for Nepali Businesses', trust_2: 'Built by End Codes Pvt. Ltd.', trust_3: 'IRD CBMS Ready & Compliant',
+        prod_heading: 'Everything Your Business Needs in One Cloud',
+        prod_sub: 'Record each sale, purchase, or payment once—double-entry books, stock valuation, VAT/TDS reports, and IRD CBMS sync follow automatically.',
+      },
+      ne: {
+        nav_products: 'सुविधाहरू', nav_why: 'किन HisabCloud', nav_solutions: 'व्यवसाय क्षेत्र', nav_contact: 'सम्पर्क',
+        btn_request: 'पहुँच अनुरोध', btn_login: 'लगइन', btn_start: 'सुरु गर्नुहोस्', btn_login_ws: 'कार्यक्षेत्रमा लगइन',
+        hero: 'के तपाईंको <span class="accent">लेखा प्रणाली</span> अझै पुरानै शैलीमा छ?',
+        trust_1: 'नेपाली व्यवसायका लागि निर्मित', trust_2: 'End Codes Pvt. Ltd. द्वारा विकसित', trust_3: 'IRD CBMS अनुकूल र सुरक्षित',
+        prod_heading: 'तपाईंको व्यवसायका लागि आवश्यक सबै एउटै क्लाउडमा',
+        prod_sub: 'प्रत्येक बिक्री, खरिद वा भुक्तानी एकपटक प्रविष्ट गर्नुहोस्—डबल-इन्ट्री लेखा, मौज्दात, VAT/TDS र IRD CBMS स्वतः अद्यावधिक हुन्छ।',
+      },
+    };
+    function setSiteLang(lang) {
+      document.getElementById('site-en').classList.toggle('active', lang === 'en');
+      document.getElementById('site-ne').classList.toggle('active', lang === 'ne');
+      document.getElementById('hero-title').innerHTML = SITE_I18N[lang].hero;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (SITE_I18N[lang][k]) el.textContent = SITE_I18N[lang][k];
+      });
+    }
+    document.getElementById('site-en').addEventListener('click', () => setSiteLang('en'));
+    document.getElementById('site-ne').addEventListener('click', () => setSiteLang('ne'));
+
+    // --- Cloud Mascot Chatbot Logic (End Codes Nepal + HisabCloud KB) ---
+    const chatPanel = document.getElementById('chat-panel');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    let chatInitialized = false;
+
+    function addMsg(text, sender) {
+      const div = document.createElement('div');
+      div.className = `msg ${sender === 'user' ? 'msg-user' : 'msg-bot'}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes('end codes') || q.includes('endcodes') || q.includes('company') || q.includes('who made') || q.includes('service')) {
+        return 'HisabCloud is our own flagship product developed by End Codes Nepal (www.endcodesnepal.com), based at Khalpitar Marg, Bhaktapur 32701, Nepal.\n\nAlongside HisabCloud, End Codes Nepal provides:\n• Website & Web App Development\n• E-commerce Solutions\n• Custom Software (School, Hospital & Business Systems)\n• Mobile App Development\n• SEO & Digital Marketing\n• Branding & UI/UX Design\n\nWe are here to help you with any of these!';
+      }
+      if (q.includes('contact') || q.includes('phone') || q.includes('whatsapp') || q.includes('email') || q.includes('address') || q.includes('bhaktapur') || q.includes('support') || q.includes('hour')) {
+        return 'You can reach End Codes Nepal directly:\n• Website: www.endcodesnepal.com\n• Phone / WhatsApp: +977 986-6822901\n• Email: info@endcodesnepal.com\n• Address: Khalpitar Marg, Bhaktapur 32701, Nepal\n• Hours: Monday – Friday, 9:00 AM – 6:00 PM (NST)';
+      }
+      if (q.includes('login') || q.includes('access') || q.includes('sign in') || q.includes('account') || q.includes('register') || q.includes('start')) {
+        return 'To get started, our team at End Codes Nepal provisions an isolated HisabCloud company system and creates your user login.\n\nOnce provisioned, click "Login" at the top right (or visit /) and sign in with your assigned email and password.';
+      }
+      if (q.includes('cbms') || q.includes('ird') || q.includes('vat') || q.includes('tds') || q.includes('tax') || q.includes('annex')) {
+        return 'HisabCloud is built for Nepal tax compliance:\n• Automatic IRD CBMS e-billing queue with retry handling & clear status alerts\n• 13% VAT calculation & Monthly VAT Summary\n• TDS calculation (1.5% VAT-registered, 15% PAN-only, 10% Rent, and 1.5% Contract above Rs 50,000 in 10 days)\n• Annex 13 party-wise reporting';
+      }
+      if (q.includes('inventory') || q.includes('fifo') || q.includes('stock') || q.includes('pos') || q.includes('restaurant') || q.includes('retail')) {
+        return 'HisabCloud includes full Inventory & Point of Sale:\n• FIFO and Weighted Average stock valuation with live cost layers\n• Automatic COGS and ledger posting on every sale\n• Fast Retail & Restaurant POS checkout with instant IRD CBMS sync.';
+      }
+      if (q.includes('nepali') || q.includes('bilingual') || q.includes('language') || q.includes('bs') || q.includes('date') || q.includes('devanagari')) {
+        return 'Yes! HisabCloud supports seamless English & नेपाली (Nepali) switching, Bikram Sambat (BS) & AD date toggling, and Devanagari numerals (१२३) across the entire workspace.';
+      }
+      if (q.includes('security') || q.includes('safe') || q.includes('database') || q.includes('separate') || q.includes('isolated') || q.includes('logout') || q.includes('timeout')) {
+        return 'Security is built in:\n• Every company has its own physically isolated database file\n• Approved bills and ledger entries cannot be altered or deleted (only credit notes or logged voids)\n• Role-based access (Owner, Accountant, Staff, Auditor)\n• Automatic 30-minute inactivity log-out.';
+      }
+      if (q.includes('ai') || q.includes('scan') || q.includes('bank') || q.includes('reconcil')) {
+        return 'HisabAI reads English & Nepali bills into ready-to-review drafts with PAN matching and duplicate warnings. Smart Bank Reconciliation scores bank lines against book entries and leaves unclear matches for human review.';
+      }
+      if (q.includes('price') || q.includes('cost') || q.includes('fee')) {
+        return 'Please contact End Codes Nepal at +977 986-6822901 or info@endcodesnepal.com for tailored company setup and onboarding.';
+      }
+      return 'HisabCloud is our own cloud accounting & IRD e-billing product by End Codes Nepal (www.endcodesnepal.com), and we are here to help!\n\nYou can ask me about IRD CBMS & VAT/TDS, Inventory (FIFO/AVG) & POS, Bilingual Nepali/BS support, Isolated Databases, Login/Access, or End Codes Nepal services (+977 986-6822901).';
+    }
+
+    function openChat() {
+      chatPanel.classList.remove('hidden');
+      document.getElementById('help-bubble').style.display = 'none';
+      if (!chatInitialized) {
+        chatInitialized = true;
+        addMsg('Namaste! I am the HisabCloud Assistant. HisabCloud is our own product built by End Codes Nepal (www.endcodesnepal.com), and we are here to help you with any question!', 'bot');
+      }
+      chatInput.focus();
+    }
+
+    document.getElementById('cloud-mascot-btn').addEventListener('click', () => {
+      if (chatPanel.classList.contains('hidden')) openChat();
+      else chatPanel.classList.add('hidden');
+    });
+    document.getElementById('help-bubble').addEventListener('click', openChat);
+    document.getElementById('chat-close').addEventListener('click', () => {
+      chatPanel.classList.add('hidden');
+    });
+    document.getElementById('chat-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chat-chip');
+      if (!btn) return;
+      const q = btn.getAttribute('data-q');
+      addMsg(q, 'user');
+      setTimeout(() => addMsg(getBotReply(q), 'bot'), 180);
+    });
+    document.getElementById('chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = chatInput.value.trim();
+      if (!q) return;
+      chatInput.value = '';
+      addMsg(q, 'user');
+      setTimeout(() => addMsg(getBotReply(q), 'bot'), 180);
+    });
+  </script>
+</body>
+</html>
