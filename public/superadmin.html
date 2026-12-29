@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HisabCloud Super Admin — End Codes Pvt. Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Super Admin Login -->
+  <div id="sa-auth" class="auth-screen">
+    <div class="auth-card">
+      <img src="/hisabcloud-logo.png" alt="HisabCloud" class="auth-logo" />
+      <h2 class="auth-title">Super Admin Console</h2>
+      <p class="auth-subtitle">Provision HisabCloud company systems &amp; manage user access</p>
+      <form id="sa-login-form" class="auth-form">
+        <div class="form-field">
+          <label for="sa-email">Super Admin Email</label>
+          <input id="sa-email" type="email" required placeholder="endcodes@hisabcloud.com" />
+        </div>
+        <div class="form-field">
+          <label for="sa-password">Password</label>
+          <input id="sa-password" type="password" required placeholder="••••••••" />
+        </div>
+        <div id="sa-login-error" class="auth-error hidden"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Sign In as Super Admin</button>
+      </form>
+      <div class="auth-footer">
+        <span><strong>End Codes Pvt. Ltd.</strong></span>
+        <a href="/" class="auth-link">&larr; User Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Super Admin Dashboard -->
+  <div id="sa-app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="/hisabcloud-logo.png" alt="HisabCloud" style="height:34px;width:auto;" />
+        <span class="pill pill-royal">Super Admin Console</span>
+        <span class="pill pill-muted">End Codes Pvt. Ltd.</span>
+      </div>
+      <div class="topbar-right">
+        <a href="/hisabcloud.com" class="btn btn-ghost btn-sm" style="text-decoration:none;">hisabcloud.com</a>
+        <a href="/" class="btn btn-outline btn-sm" style="text-decoration:none;">User Login</a>
+        <button id="sa-signout" class="btn btn-danger btn-sm">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="view-container" style="margin:0 auto;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">HisabCloud Tenant &amp; User Provisioning</h1>
+          <div class="page-subtitle">Assign isolated HisabCloud company systems to specific organizations and users</div>
+        </div>
+      </div>
+
+      <div class="grid-kpis" id="sa-kpis"></div>
+
+      <div class="grid-2">
+        <!-- Create New Company System -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">1. Provision New Company System</h3>
+            <span class="pill pill-royal">Isolated Tenant</span>
+          </div>
+          <form id="sa-create-org-form">
+            <div class="form-grid">
+              <div class="form-field"><label>Company Name</label><input id="org-name" type="text" required placeholder="e.g. Annapurna Hardware Pvt. Ltd." /></div>
+              <div class="form-field"><label>9-Digit PAN</label><input id="org-pan" type="text" required maxlength="9" placeholder="605544332" /></div>
+              <div class="form-field"><label>Business Type</label>
+                <select id="org-btype">
+                  <option>Trading &amp; Retail</option>
+                  <option>Wholesale &amp; Distribution</option>
+                  <option>Restaurant &amp; Cafe</option>
+                  <option>Service Provider</option>
+                </select>
+              </div>
+              <div class="form-field"><label>Address</label><input id="org-addr" type="text" value="Kathmandu" /></div>
+              <div class="form-field"><label>IRD E-Billing (CBMS)</label>
+                <select id="org-ebilling"><option value="1">Enabled</option><option value="0">Disabled</option></select>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px;margin-bottom:12px;">
+              <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px;">Optional: Create &amp; Assign Primary Owner User</div>
+              <div class="form-grid" style="margin-bottom:0;">
+                <div class="form-field"><label>Owner Name</label><input id="org-owner-name" type="text" placeholder="Owner full name" /></div>
+                <div class="form-field"><label>Owner Email</label><input id="org-owner-email" type="email" placeholder="owner@company.com.np" /></div>
+                <div class="form-field"><label>Initial Password</label><input id="org-owner-pass" type="password" placeholder="Set password" /></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Provision Company System</button>
+          </form>
+        </div>
+
+        <!-- Create User & Assign System -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">2. Create User &amp; Assign Company Access</h3>
+            <span class="pill pill-muted">RBAC</span>
+          </div>
+          <form id="sa-create-user-form">
+            <div class="form-grid">
+              <div class="form-field"><label>Full Name</label><input id="u-name" type="text" required placeholder="e.g. Hari Bahadur Thapa" /></div>
+              <div class="form-field"><label>Email</label><input id="u-email" type="email" required placeholder="hari@company.com.np" /></div>
+              <div class="form-field"><label>Password</label><input id="u-pass" type="password" required placeholder="Set user password" /></div>
+              <div class="form-field"><label>Assign Company System</label><select id="u-org" required></select></div>
+              <div class="form-field"><label>Role</label>
+                <select id="u-role">
+                  <option value="owner">Owner (Full Access)</option>
+                  <option value="accountant">Accountant</option>
+                  <option value="staff">Shop Staff (POS &amp; Drafts)</option>
+                  <option value="auditor">Auditor (Read-Only)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-azure">Create User &amp; Assign</button>
+          </form>
+
+          <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:16px;">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px;">Assign Existing User to Another Company</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="assign-user" style="flex:1;min-width:150px;"></select>
+              <select id="assign-org" style="flex:1;min-width:150px;"></select>
+              <select id="assign-role">
+                <option value="owner">Owner</option>
+                <option value="accountant">Accountant</option>
+                <option value="staff">Staff</option>
+                <option value="auditor">Auditor</option>
+              </select>
+              <button id="btn-assign-existing" class="btn btn-outline btn-sm">Assign</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Provisioned Company Systems</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Company</th><th>PAN</th><th>Isolated Database</th><th>E-Billing</th></tr></thead>
+              <tbody id="sa-orgs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Company &harr; User Access Matrix</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Company System</th><th>User</th><th>Role</th><th>Action</th></tr></thead>
+              <tbody id="sa-members-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Country & Company Tax Rate Controls -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">3. Country &amp; Company Tax Rate Controls (Dated Settings)</h3>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Update VAT, TDS, or CBMS limits when national tax rules change. Historical bills keep their original date's rate.</div>
+          </div>
+          <span class="pill pill-royal">Live Policy Control</span>
+        </div>
+        <form id="sa-tax-form" style="margin-bottom:16px;">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Tax Rule / Key</label>
+              <select id="tax-key" required>
+                <option value="vat_rate">Standard VAT Rate (e.g. 0.13 for 13%)</option>
+                <option value="tds_service_vat">TDS Service Fee - VAT Registered (e.g. 0.015)</option>
+                <option value="tds_service_pan">TDS Service Fee - PAN Only (e.g. 0.15)</option>
+                <option value="tds_rent_entity">TDS Rent to Entity (e.g. 0.10)</option>
+                <option value="tds_contract">TDS Contract Rate (e.g. 0.015)</option>
+                <option value="tds_contract_floor">TDS 10-Day Contract Floor NPR (e.g. 50000)</option>
+                <option value="tds_dividend">TDS Dividend Rate (e.g. 0.05)</option>
+                <option value="cbms_limit_retail">CBMS Turnover Threshold NPR (e.g. 200000000)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>New Rate / Value</label>
+              <input id="tax-value" type="text" required placeholder="e.g. 0.13" />
+            </div>
+            <div class="form-field">
+              <label>Effective From (AD Date)</label>
+              <input id="tax-effective" type="date" required value="2026-12-29" />
+            </div>
+            <div class="form-field">
+              <label>Apply To</label>
+              <select id="tax-target">
+                <option value="all">All Companies (Country-wide)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Reason / Description</label>
+              <input id="tax-desc" type="text" placeholder="e.g. FY 2083/84 Budget Amendment" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Apply Tax Rate Update</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Effective From</th><th>Tax Key</th><th>Value</th><th>Description</th></tr></thead>
+            <tbody id="sa-tax-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit User / Reset Password Modal -->
+  <div id="sa-modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>Edit User &amp; Reset Password</h3>
+        <button id="sa-modal-close" class="btn-icon" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="sa-edit-user-form">
+          <input type="hidden" id="edit-u-id" />
+          <input type="hidden" id="edit-org-id" />
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-field"><label>Full Name</label><input id="edit-u-name" type="text" required /></div>
+            <div class="form-field"><label>Email</label><input id="edit-u-email" type="email" required /></div>
+            <div class="form-field"><label>Role in Company</label>
+              <select id="edit-u-role">
+                <option value="owner">Owner (Full Access)</option>
+                <option value="accountant">Accountant</option>
+                <option value="staff">Shop Staff</option>
+                <option value="auditor">Auditor</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>New Password <span style="font-weight:400;color:var(--text-muted);">(leave blank to keep existing)</span></label>
+              <input id="edit-u-pass" type="password" placeholder="Enter new password to reset" />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+            <button type="button" class="btn btn-outline" onclick="closeSaModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/superadmin.js"></script>
+</body>
+</html>
