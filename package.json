@@ -1,0 +1,12 @@
+{
+  "name": "hisab-cloud",
+  "version": "1.0.0",
+  "description": "HisabCloud - Cloud Accounting, Inventory, Billing & IRD CBMS System for Nepali Businesses, developed by End Codes Pvt. Ltd.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "author": "End Codes Pvt. Ltd.",
+  "license": "PROPRIETARY"
+}
